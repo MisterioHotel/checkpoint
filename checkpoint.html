@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkpoint</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 500px;
+      width: 90%;
+    }
+
+   img {
+  width: 300px; /* tamaño grande */
+  max-width: 80%; /* para que no se rompa en móviles */
+  margin-bottom: 30px;
+}
+
+    h1 {
+      font-weight: 300;
+      margin-bottom: 30px;
+    }
+
+    input {
+      width: 80%;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      background-color: gold;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    #mensaje {
+      margin-top: 30px;
+      font-size: 18px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img src="https://i.imgur.com/6adesnJ.png" alt="Logo Checkpoint">
+
+    <h1>Por favor, deje aquí su nombre para obtener acceso a un gran evento demostrativo</h1>
+
+    <input type="text" id="nombre" placeholder="Escribe tu nombre">
+
+    <br>
+
+    <button onclick="mostrarMensaje()">Acceder</button>
+
+    <div id="mensaje"></div>
+  </div>
+
+  <script>
+    function mostrarMensaje() {
+      const nombre = document.getElementById("nombre").value;
+      const mensaje = document.getElementById("mensaje");
+
+      if(nombre.trim() === "") {
+        mensaje.style.display = "block";
+        mensaje.innerHTML = "Por favor, introduce tu nombre.";
+        return;
+      }
+
+      mensaje.style.display = "block";
+      mensaje.innerHTML = "Bienvenido a Checkpoint, " + nombre + ".<br><br>Le esperamos en la demostración gratuita del Hotel Miramar el día 30 de abril a las 17:00.";
+    }
+  </script>
+
+</body>
+</html>
